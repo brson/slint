@@ -4,13 +4,13 @@
 [package]
 name = "i-slint-renderer-femtovg"
 description = "FemtoVG based renderer for Slint"
-authors.workspace = true
+authors = ["Slint Developers <info@slint.dev>"]
 edition = "2024"
-homepage.workspace = true
-license.workspace = true
-repository.workspace = true
-rust-version.workspace = true
-version.workspace = true
+homepage = "https://slint.dev"
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+repository = "https://github.com/slint-ui/slint"
+rust-version = "1.88"
+version = "1.15.1"
 
 [lib]
 path = "lib.rs"
@@ -24,27 +24,27 @@ unstable-wgpu-27 = []
 unstable-wgpu-28 = ["wgpu-28"]
 
 [dependencies]
-i-slint-core = { workspace = true, features = ["default", "box-shadow-cache", "shared-fontique", "shared-parley"] }
-i-slint-core-macros = { workspace = true, features = ["default"] }
-i-slint-common = { workspace = true, features = ["default", "shared-fontique"] }
+i-slint-core = { version = "=1.15.1", features = ["default", "box-shadow-cache", "shared-fontique", "shared-parley"] }
+i-slint-core-macros = { version = "=1.15.1", features = ["default"] }
+i-slint-common = { version = "=1.15.1", features = ["default", "shared-fontique"] }
 
 const-field-offset = { version = "0.1", path = "../../../helper_crates/const-field-offset" }
 
 cfg-if = "1"
-derive_more = { workspace = true }
+derive_more = { version = "2.0.0", default-features = false, features = ["deref", "deref_mut", "into", "from", "add", "add_assign", "mul", "not", "display"] }
 lyon_path = "1.0"
 pin-weak = "1"
 femtovg = { version = "0.20.1", default-features = false, features = ["image-loading"] }
-ttf-parser = { workspace = true }
+ttf-parser = { version = "0.25" }
 imgref = { version = "1.6.1" }
 rgb = { version = "0.8.27" }
 
-glow = { workspace = true }
+glow = { version = "0.16" }
 
-wgpu-28 = { workspace = true, optional = true, default-features = true }
+wgpu-28 = { package = "wgpu", version = "28", default-features = true, optional = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-web-sys = { workspace = true, features = ["console", "WebGlContextAttributes", "CanvasRenderingContext2d", "HtmlInputElement", "HtmlCanvasElement", "Window", "Document"] }
+web-sys = { version = "0.3.72", default-features = false, features = ["console", "WebGlContextAttributes", "CanvasRenderingContext2d", "HtmlInputElement", "HtmlCanvasElement", "Window", "Document"] }
 wasm-bindgen = { version = "0.2" }
 
 [lints.rust]

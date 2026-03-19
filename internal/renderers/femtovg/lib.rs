@@ -244,9 +244,6 @@ impl<B: GraphicsBackend> FemtoVGRenderer<B> {
                 let commands = canvas.borrow_mut().flush_to_surface(surface.render_surface());
                 self.graphics_backend.submit_commands(commands);
 
-                // Delete any images and layer images (and their FBOs) before making the context not current anymore, to
-                // avoid GPU memory leaks.
-                self.texture_cache.borrow_mut().drain();
                 drop(item_renderer);
                 Ok(())
             })
@@ -257,6 +254,12 @@ impl<B: GraphicsBackend> FemtoVGRenderer<B> {
         }
 
         self.graphics_backend.present_surface(surface)?;
+
+        // Delete cached images and layer FBOs AFTER present, not before.
+        // On Mesa/XWayland, deleting GL resources between draw calls and
+        // glXSwapBuffers breaks DRI3 buffer presentation.
+        self.texture_cache.borrow_mut().drain();
+
         Ok(())
     }
 
